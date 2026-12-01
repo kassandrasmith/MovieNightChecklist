@@ -9,7 +9,7 @@ class PWIF:
         slice_weights = []
         with open(self.filename, "r") as file:
             for line in file:
-                name, weight = line.split(',')
+                name, weight = line.rsplit(',', maxsplit=1)
                 slices.append(name)
                 slice_weights.append(int(weight))
         self.slices = slices
