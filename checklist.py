@@ -5,6 +5,10 @@ from tkinter import ttk #requires ttkthemes package!
 from ttkthemes import ThemedTk
 from wheel import Wheel, PWIF
 
+with open("config.txt", "r") as file:
+    for line in file:
+        wheel_file_path = line
+
 def enter_data():
     for name, var in checklist_names.items():
         if var.get():
@@ -20,7 +24,7 @@ def spin_wheel():
     name_wheel.spin()
 
 def winner_wheel_spin():
-    filename = "/home/kasso/Documents/wheel/wheel/Wheels/" + name_wheel.winner  # str()? tostring?
+    filename = wheel_file_path + "/Wheels/" + name_wheel.winner  # str()? tostring?
     print(f"{filename=}")
     winnerPWIF = PWIF(filename)
     winners_movies = winnerPWIF.slices
@@ -37,7 +41,7 @@ def winner_wheel_spin():
 
 def override_click():
     winner = entry.get()
-    filename = "/home/kasso/Documents/wheel/wheel/Wheels/" + winner
+    filename = wheel_file_path + "/Wheels/" + winner
     global winner_wheel
     name_wheel.winner = winner
     new_winner_PWIF = PWIF(filename)
@@ -52,7 +56,7 @@ def override_click():
 def add_movie():
     #print(winner_wheel.winner)
     print(f"{winner_wheel.winner=}")
-    Big_Wheel = PWIF("/home/kasso/Documents/wheel/wheel/movies.pwif")
+    Big_Wheel = PWIF(wheel_file_path + "/movies.pwif")
 
 
     if winner_wheel.winner in Big_Wheel.slices:
@@ -69,7 +73,7 @@ def add_movie():
 
 
 def remove_movie():
-    filename = "/home/kasso/Documents/wheel/wheel/Wheels/" + name_wheel.winner  # str()? tostring?
+    filename = wheel_file_path + "/Wheels/" + name_wheel.winner  # str()? tostring?
     print(f"{filename=}")
     winnerPWIF = PWIF(filename)
     winners_movies = winnerPWIF.slices
@@ -100,7 +104,7 @@ wheel_canvas.grid(sticky='NSEW')
 rowvar = 0
 winner = ""
 ##REPLACE WITH WHEEL GIT LOCATION
-attendance = PWIF("/home/kasso/Documents/wheel/wheel/Wheels/Whose Wheel.pwif")
+attendance = PWIF(wheel_file_path + "/Wheels/Whose Wheel.pwif")
 names = attendance.slices
 weights = attendance.weights
 checklist_names = {}
@@ -119,7 +123,7 @@ for name in names:
 
     ttk.Checkbutton(canvas, text=name, variable=var).grid(row=math.ceil(rowvar/3), column=colvar, padx=5, pady=5, sticky=tk.W)
 
-name_wheel = Wheel(wheel_canvas, names, weights, '/home/kasso/Documents/wheel/wheel/Wheels/Whose Wheel.pwif')
+name_wheel = Wheel(wheel_canvas, names, weights, wheel_file_path + '/Wheels/Whose Wheel.pwif')
 winner_wheel = Wheel(wheel_canvas, "", "", "")
 
 # Buttons
